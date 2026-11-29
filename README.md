@@ -13,6 +13,7 @@ Watch a lecture, press one key, and keep the slide, the moment and the meaning, 
 ![No account](https://img.shields.io/badge/account-not%20required-2ea44f)
 ![Local first](https://img.shields.io/badge/data-stays%20on%20your%20device-2ea44f)
 ![AI](https://img.shields.io/badge/AI-Claude%20%7C%20Groq%20%7C%20Grok-orange)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
 [Features](#-features) · [Comparison](#-keyframe-vs-video-notebook) · [Install](#-install) · [Shortcuts](#%EF%B8%8F-shortcuts) · [How it works](#-how-it-works) · [Roadmap](#%EF%B8%8F-roadmap)
 
@@ -230,3 +231,9 @@ Keyframe has no server. Notes and screenshots stay in your browser's IndexedDB. 
 Made for people who learn from video. ⭐ Star the repo if it saves you a screenshot.
 
 </div>
+
+---
+
+## 📜 License
+
+[MIT](LICENSE) © 2026 M.Taskeen Ikhlas
