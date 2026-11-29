@@ -1,0 +1,62 @@
+<meta charset="utf-8">
+<title>Keyframe settings</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 14px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif;
+         max-width: 620px; margin: 48px auto; padding: 0 24px; }
+  h1 { font-size: 19px; margin: 0 0 4px; }
+  p.sub { color: #777; margin: 0 0 32px; }
+  label { display: block; font-weight: 600; margin: 22px 0 6px; font-size: 13px; }
+  input[type=password], select { width: 100%; padding: 9px 11px; font-size: 13px;
+    border: 1px solid #ccc; border-radius: 7px; background: transparent; color: inherit; }
+  .hint { color: #888; font-size: 12px; margin-top: 6px; }
+  .row { display: flex; gap: 9px; align-items: flex-start; margin-top: 22px; }
+  .row input { margin-top: 3px; }
+  button { margin-top: 26px; padding: 9px 18px; border-radius: 7px; border: 0;
+    background: #1f6feb; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .saved { color: #2a9d4a; font-size: 13px; margin-left: 10px; opacity: 0; transition: opacity .2s; }
+  .saved[data-on="1"] { opacity: 1; }
+  a { color: #1f6feb; }
+</style>
+
+<h1>Keyframe</h1>
+<p class="sub">Your key is stored locally in this browser and is sent only to Anthropic.</p>
+
+<label for="provider">AI provider</label>
+<select id="provider">
+  <option value="anthropic">Claude (Anthropic)</option>
+  <option value="groq">Groq (Llama, Qwen, GPT-OSS)</option>
+  <option value="xai">Grok (xAI)</option>
+</select>
+<div class="hint" id="consoleHint"></div>
+
+<label for="key">API key</label>
+<input id="key" type="password" autocomplete="off">
+<div class="hint">Captions and summaries are disabled without a key &mdash; screenshots, notes, seeking and export all still work.</div>
+
+<label for="model">Model</label>
+<select id="model"><option value="">(save a key to load models)</option></select>
+<div class="hint" id="modelHint">Captions run at low effort to keep per-screenshot cost down. Reach for a cheaper model only if that is still too expensive.</div>
+<button id="verify" style="background:#30363d;margin-top:12px">Verify key &amp; load models</button>
+<span class="saved" id="verifyMsg"></span>
+
+<div class="row">
+  <input id="autoSlides" type="checkbox" checked>
+  <div>
+    <label for="autoSlides" style="margin:0">Capture slides automatically</label>
+    <div class="hint">On by default. Watches for slide changes while the video plays and captures them without you pressing anything, at most one every 8 seconds. If the player blocks frame capture, nothing is saved rather than empty notes.</div>
+  </div>
+</div>
+
+<div class="row">
+  <input id="screenshots" type="checkbox">
+  <div>
+    <label for="screenshots" style="margin:0">Allow screenshots of protected players</label>
+    <div class="hint">Some players (Udemy, Coursera and most embedded players) block direct frame access. Capturing them needs Chrome's tab-screenshot permission, which covers all sites &mdash; Chrome offers no narrower form. Leave this off and Keyframe still works anywhere the frame can be read directly.</div>
+    <div class="hint" id="screenshotState"></div>
+  </div>
+</div>
+
+<button id="save">Save</button><span class="saved" id="saved">Saved</span>
+
+<script type="module" src="options.js"></script>

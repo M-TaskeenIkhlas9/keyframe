@@ -1,0 +1,82 @@
+{
+  "manifest_version": 3,
+  "name": "Keyframe — video screenshots, notes & AI",
+  "version": "0.1.0",
+  "description": "Frame-accurate screenshots, timestamped notes and AI captions on any course video.",
+
+  "permissions": ["storage", "unlimitedStorage", "scripting", "activeTab"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://*.udemy.com/*",
+    "https://*.coursera.org/*",
+    "https://vimeo.com/*",
+    "https://player.vimeo.com/*",
+    "https://playbook.com/*",
+    "https://*.playbook.com/*",
+    "https://meet.google.com/*",
+    "https://*.zoom.us/*",
+    "https://api.anthropic.com/*",
+    "https://api.x.ai/*",
+    "https://api.groq.com/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://*/*", "<all_urls>"],
+
+  "background": { "service_worker": "sw.js", "type": "module" },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://*.udemy.com/*",
+        "https://*.coursera.org/*",
+        "https://vimeo.com/*",
+        "https://player.vimeo.com/*",
+        "https://playbook.com/*",
+    "https://*.playbook.com/*",
+    "https://meet.google.com/*",
+        "https://*.zoom.us/*"
+      ],
+      "all_frames": true,
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "action": {
+    "default_title": "Keyframe — Alt+X for notes",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "options_page": "options.html",
+
+  "commands": {
+    "capture-frame": {
+      "suggested_key": { "default": "Alt+S", "mac": "Alt+S" },
+      "description": "Capture the current video frame"
+    },
+    "add-note": {
+      "suggested_key": { "default": "Alt+Z", "mac": "Alt+Z" },
+      "description": "Add a timestamped text note"
+    },
+    "toggle-panel": {
+      "suggested_key": { "default": "Alt+X", "mac": "Alt+X" },
+      "description": "Show or hide the notes panel"
+    },
+    "open-notebook": {
+      "suggested_key": { "default": "Alt+N", "mac": "Alt+N" },
+      "description": "Open the notebook"
+    }
+  }
+}
